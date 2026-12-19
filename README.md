@@ -11,14 +11,6 @@ Using the German Credit dataset, the objective is to classify customers into two
 
 Several classification algorithms were implemented and evaluated. After comparing their predictive performance, the **Extra Trees Classifier** achieved the highest accuracy and was selected as the final model.
 
-## Project Objectives
-
-- Explore and analyse customer credit data to identify relevant patterns.
-- Perform data cleaning and preprocessing.
-- Investigate relationships between customer characteristics and credit risk.
-- Train and evaluate multiple machine learning classification algorithms.
-- Optimize model hyperparameters using GridSearchCV.
-- Select and save the best-performing model for future predictions.
 
 ## Dataset
 
@@ -41,8 +33,6 @@ The original dataset contains 1,000 observations and 10 variables, including:
 
 After removing observations containing missing values, 522 records remained for modelling.
 
-The final model uses eight input features. The `Purpose` variable was excluded from the selected feature set.
-
 ## Exploratory Data Analysis (EDA)
 
 The exploratory analysis included:
@@ -55,17 +45,14 @@ The exploratory analysis included:
 - Correlation analysis between numerical variables.
 - Comparison of credit amounts and loan durations across risk categories.
 
-One notable observation was that customers classified as having bad credit risk had higher average credit amounts and longer credit durations in the analysed sample.
-
 ## Data Preprocessing
 
-The following preprocessing steps were implemented:
+The preprocessing steps :
 
-1. Removed observations containing missing values.
-2. Removed the unnecessary index column.
-3. Selected relevant features for model development.
-4. Applied Label Encoding to categorical variables and the target variable.
-5. Split the dataset into training and testing sets.
+1. Removing the observations containing missing values.
+2. Selected relevant features for model development.
+3. Applying Label Encoding to categorical variables and the target variable.
+4. Spliting the dataset into training and testing sets.
 
 **Train-test split:**
 - Training set: 80%
@@ -73,16 +60,14 @@ The following preprocessing steps were implemented:
 - Stratified sampling was used to preserve class proportions.
 - Random state: 1.
 
-## Machine Learning Models
+## The statistical Model
 
-Four classification algorithms were trained and evaluated:
+the Four Classification models were used :
 
 - Decision Tree Classifier
 - Random Forest Classifier
 - Extra Trees Classifier
 - XGBoost Classifier
-
-Hyperparameter optimization was performed using `GridSearchCV` with 5-fold cross-validation and accuracy as the optimization metric.
 
 ## Model Evaluation and Results
 
@@ -95,7 +80,7 @@ The models were evaluated using accuracy on the held-out test set.
 | Extra Trees | **66.67%** |
 | XGBoost | 63.81% |
 
-### Best Model: Extra Trees Classifier
+### the Best Model turned out to be : Extra Trees Classifier
 
 The Extra Trees Classifier achieved the highest test accuracy of **66.67%**, outperforming the other evaluated models.
 
@@ -108,15 +93,13 @@ ExtraTreesClassifier(
     min_samples_split=2,
     min_samples_leaf=2,
     class_weight="balanced",
-    random_state=1
+    random_state=1s
 )
 ```
 
 
 ## Conclusion
 
-This project demonstrates the application of machine learning techniques to credit risk classification, from exploratory data analysis and preprocessing to model optimization and deployment preparation.
+The project demonstrates the application of classification models in order to predict wheter a profil is a good or bad credit risk it did go from exploratory data analysis and preprocessing to model optimization.
 
-Among the four evaluated algorithms, the Extra Trees Classifier achieved the best predictive accuracy and was selected as the final model.
-
-The project provided practical experience in data analysis, feature preprocessing, classification algorithms, hyperparameter optimization and model deployment preparation.
+Among the four evaluated algorithms, the Extra Trees Classifier achieved the best predictive accuracy and was selected as the final best model.
